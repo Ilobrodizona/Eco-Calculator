@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Eco-Calcolatore</title>
+</head>
+<body>
+    <div>
+        <h1>🌍 Eco-Calcolatore di Carbonio</h1>
+        <p>Inserisci i tuoi dati mensili per stimare l'impatto ambientale.</p>
+        
+        <form action="/calcola" method="POST">
+            <label>Consumo elettrico mensile (kWh):</label><br>
+            <input type="number" name="elettricita" required><br><br>
+            
+            <label>Km percorsi in auto al mese:</label><br>
+            <input type="number" name="auto" required><br><br>
+            
+            <label>Kg di rifiuti indifferenziati al mese:</label><br>
+            <input type="number" name="rifiuti" required><br><br>
+            
+            <button type="submit">Calcola Emissioni</button>
+        </form>
+    </div>
+</body>
+</html>
