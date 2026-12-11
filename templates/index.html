@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Eco-Calcolatore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box">
+        <button id="tema" type="button">Tema scuro</button>
+        <h1>Eco-Calcolatore</h1>
+        <p>Inserisci i tuoi dati del mese:</p>
+
+        <form action="/calcola" method="POST">
+            <label>Luce (kWh):</label>
+            <input type="number" step="any" name="luce" required>
+
+            <label>Auto (km):</label>
+            <input type="number" step="any" name="auto" required>
+
+            <label>Rifiuti (kg):</label>
+            <input type="number" step="any" name="rifiuti" required>
+
+            <button type="submit">Calcola</button>
+        </form>
+    </div>
+
+        <script>
+            const bottone = document.getElementById("tema");
+
+            function aggiorna_bottone() {
+              if (document.body.classList.contains("scuro")) {
+                  bottone.textContent = "Tema chiaro";
+              } else {
+                  bottone.textContent = "Tema scuro";
+              }
+            }
+
+            if (localStorage.getItem("scuro") === "si") {
+               document.body.classList.add("scuro");
+            }
+         aggiorna_bottone();
+
+         bottone.onclick = function () {
+                document.body.classList.toggle("scuro");
+               localStorage.setItem("scuro", document.body.classList.contains("scuro") ? "si" : "no");
+                aggiorna_bottone();
+            };
+        </script>   
+</body>
+</html>

@@ -1,0 +1,34 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #dff0d8;
+    color: #1b3b1b;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 340px;
+}
+
+label, input, button, a {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+}
+
+input, button {
+    padding: 8px;
+}
+
+body.scuro {
+    background: #141e16;
+    color: #e8f5e9;
+}
+
+body.scuro .box {
+    background: #223025;
+}

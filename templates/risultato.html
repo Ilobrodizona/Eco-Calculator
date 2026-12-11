@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Risultato</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box">
+        <button id="tema" type="button">Tema scuro</button>
+        <h1>Risultato</h1>
+        <p>Totale stimato: <strong>{{ totale }} kg CO2</strong></p>
+        <p>{{ consiglio }}</p>
+        <a href="/">Torna indietro</a>
+    </div>
+
+    <script>
+        const bottone = document.getElementById("tema");
+        if (localStorage.getItem("scuro") === "si") {
+            document.body.classList.add("scuro");
+        }
+        bottone.onclick = function () {
+            document.body.classList.toggle("scuro");
+            localStorage.setItem("scuro", document.body.classList.contains("scuro") ? "si" : "no");
+        };
+    </script>
+</body>
+</html>
