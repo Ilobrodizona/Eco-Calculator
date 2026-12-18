@@ -14,15 +14,31 @@
         <a href="/">Torna indietro</a>
     </div>
 
-    <script>
-        const bottone = document.getElementById("tema");
-        if (localStorage.getItem("scuro") === "si") {
-            document.body.classList.add("scuro");
+<script>
+    const bottone = document.getElementById("tema");
+
+    function aggiorna_bottone() {
+        if (document.body.classList.contains("scuro")) {
+            bottone.textContent = "Tema chiaro";
+        } else {
+            bottone.textContent = "Tema scuro";
         }
-        bottone.onclick = function () {
-            document.body.classList.toggle("scuro");
-            localStorage.setItem("scuro", document.body.classList.contains("scuro") ? "si" : "no");
-        };
-    </script>
+    }
+
+    if (localStorage.getItem("scuro") === "si") {
+        document.body.classList.add("scuro");
+    }
+    aggiorna_bottone();
+
+    bottone.onclick = function () {
+        document.body.classList.toggle("scuro");
+        if (document.body.classList.contains("scuro")) {
+            localStorage.setItem("scuro", "si");
+        } else {
+            localStorage.setItem("scuro", "no");
+        }
+        aggiorna_bottone();
+    };
+</script>
 </body>
 </html>
